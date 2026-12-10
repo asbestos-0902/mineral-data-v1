@@ -1,0 +1,33 @@
+const minerals = [
+ {id:"quartz",name:"Quartz",formula:"SiO₂",family:"Silicate",filter:"silicate",hardness:"7",lustre:"Vitreous (glassy)",streak:"White (often not easily obtained)",cleavage:"None; conchoidal fracture",crystal:"Trigonal",colour:"Colourless, white, or varied",description:"A common silica mineral known for its hardness and lack of cleavage.",note:"Colour varies widely. Use hardness, crystal form and fracture together; colour alone is not diagnostic.",tone:"#87978a",c1:"#e8eee4",c2:"#a9c1b0",c3:"#526f62",rot:"8deg"},
+ {id:"calcite",name:"Calcite",formula:"CaCO₃",family:"Carbonate",filter:"other",hardness:"3",lustre:"Vitreous to pearly",streak:"White",cleavage:"Perfect in 3 directions (rhombohedral)",crystal:"Trigonal",colour:"Colourless, white, or varied",description:"A widespread carbonate mineral with distinctive rhombohedral cleavage.",note:"Calcite can occur in many colours and forms. Its three cleavage directions are an important diagnostic feature.",tone:"#b7b2a2",c1:"#f3eee0",c2:"#d6cbb4",c3:"#817c6d",rot:"-7deg"},
+ {id:"fluorite",name:"Fluorite",formula:"CaF₂",family:"Halide",filter:"other",hardness:"4",lustre:"Vitreous",streak:"White",cleavage:"Perfect in 4 directions (octahedral)",crystal:"Cubic",colour:"Purple, green, yellow, colourless, and others",description:"A colourful halide mineral that commonly forms cubic crystals.",note:"Fluorite is softer than quartz and has four directions of perfect cleavage. Specimen colour can vary.",tone:"#716d91",c1:"#d8c8ef",c2:"#9c8bc5",c3:"#514b78",rot:"12deg"},
+ {id:"pyrite",name:"Pyrite",formula:"FeS₂",family:"Sulfide",filter:"other",hardness:"6–6.5",lustre:"Metallic",streak:"Greenish-black to brownish-black",cleavage:"None or indistinct",crystal:"Cubic",colour:"Brass-yellow",description:"A metallic-looking iron sulfide often forming cubic crystals.",note:"Its brass-yellow colour and metallic lustre can resemble gold, but these appearances alone are not enough for identification.",tone:"#88764d",c1:"#f0d68a",c2:"#b28b3f",c3:"#66502c",rot:"-4deg"},
+ {id:"hematite",name:"Hematite",formula:"Fe₂O₃",family:"Oxide",filter:"oxide",hardness:"5–6.5",lustre:"Metallic to earthy",streak:"Reddish-brown",cleavage:"None; fracture varies",crystal:"Trigonal",colour:"Steel-grey, black, or reddish-brown",description:"An iron oxide whose reddish-brown streak is a useful identifying clue.",note:"Hematite can look dark grey or black, so its streak may be more informative than its surface colour.",tone:"#79635f",c1:"#c9aaa0",c2:"#86645f",c3:"#433638",rot:"10deg"},
+ {id:"orthoclase",name:"Orthoclase",formula:"KAlSi₃O₈",family:"Silicate",filter:"silicate",hardness:"6",lustre:"Vitreous to pearly",streak:"White",cleavage:"Two good directions, nearly at 90°",crystal:"Monoclinic",colour:"White, cream, or pink",description:"A potassium feldspar commonly found in igneous rocks.",note:"The two cleavage directions at nearly right angles help distinguish feldspar from quartz, which lacks cleavage.",tone:"#b38e7c",c1:"#f0d8c8",c2:"#c99f8a",c3:"#89675b",rot:"-10deg"}
+];
+const grid=document.getElementById("mineralGrid"), body=document.getElementById("comparisonBody"), search=document.getElementById("searchInput"), empty=document.getElementById("emptyState");
+let activeFilter="all";
+function crystal(mineral){return `<span class="specimen" style="--c1:${mineral.c1};--c2:${mineral.c2};--c3:${mineral.c3};--rot:${mineral.rot}"></span>`}
+function renderCards(){
+ const q=search.value.trim().toLowerCase();
+ const items=minerals.filter(m=>(activeFilter==="all"||m.filter===activeFilter)&&[m.name,m.formula,m.family,m.hardness,m.lustre,m.streak,m.description].join(" ").toLowerCase().includes(q));
+ grid.innerHTML=items.map((m,i)=>`<article class="mineral-card" tabindex="0" role="button" data-id="${m.id}" aria-label="View ${m.name} details">
+ <div class="mineral-visual" style="--tone:${m.tone}"><span class="visual-index">SPECIMEN / 0${minerals.indexOf(m)+1}</span>${crystal(m)}<span class="visual-type">${m.family.toUpperCase()}</span></div>
+ <div class="card-body"><div class="card-top"><span class="family">${m.family}</span><span class="hardness">MOHS ${m.hardness}</span></div><h3>${m.name}</h3><div class="formula">${m.formula}</div><p class="card-desc">${m.description}</p><div class="card-bottom"><span>VIEW PROFILE</span><span>OPEN ↗</span></div></div></article>`).join("");
+ empty.hidden=items.length!==0;
+ grid.querySelectorAll(".mineral-card").forEach(card=>{card.addEventListener("click",()=>openMineral(card.dataset.id));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openMineral(card.dataset.id)}})});
+}
+function renderTable(){body.innerHTML=minerals.map(m=>`<tr><td>${m.name}</td><td>${m.formula}</td><td>${m.hardness}</td><td>${m.lustre}</td><td>${m.streak}</td><td>${m.cleavage}</td></tr>`).join("")}
+function openMineral(id){
+ const m=minerals.find(x=>x.id===id);if(!m)return;
+ document.getElementById("dialogContent").innerHTML=`<div class="dialog-inner"><div class="dialog-art" style="--tone:${m.tone}">${crystal(m)}</div><p class="eyebrow">${m.family.toUpperCase()} / MINERAL PROFILE</p><h2>${m.name}</h2><div class="formula">${m.formula} · MOHS ${m.hardness}</div><p>${m.description}</p><div class="detail-grid">${[["Hardness",m.hardness+" (Mohs scale)"],["Lustre",m.lustre],["Streak",m.streak],["Cleavage / fracture",m.cleavage],["Crystal system",m.crystal],["Typical colour",m.colour]].map(([a,b])=>`<div class="detail-item"><span>${a}</span><strong>${b}</strong></div>`).join("")}</div><p class="detail-note"><strong>Identification note:</strong> ${m.note}</p><p class="detail-note">Reference summary for learning. Confirm a specimen using multiple properties and specialist references.</p></div>`;
+ document.getElementById("mineralDialog").showModal();
+}
+search.addEventListener("input",renderCards);
+document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");activeFilter=btn.dataset.filter;renderCards()}));
+document.getElementById("dialogClose").addEventListener("click",()=>document.getElementById("mineralDialog").close());
+document.getElementById("mineralDialog").addEventListener("click",e=>{if(e.target.id==="mineralDialog")e.currentTarget.close()});
+document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
+document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
+renderCards();renderTable();

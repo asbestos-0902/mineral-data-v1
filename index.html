@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student-built digital mineral identification and research database.">
+  <title>Mineralogy Database | Mineral Identification</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Mineralogy Database home">
+      <span class="brand-mark">M</span>
+      <span><strong>MINERALOGY</strong><small>FIELD NOTES / DIGITAL ARCHIVE</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="active">Overview</a>
+      <a href="#database">Database</a>
+      <a href="#compare">Compare</a>
+      <a href="#guide">ID Guide</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="dot"></span> STUDENT RESEARCH PROJECT · PROTOTYPE 1.0</p>
+        <h1>Discover the<br><em>language of minerals.</em></h1>
+        <p class="hero-copy">A digital field notebook for exploring mineral properties, comparing specimens, and learning the fundamentals of mineral identification.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#database">Explore the database <span>↗</span></a>
+          <a class="text-link" href="#guide">How identification works <span>→</span></a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>06</strong><span>MINERAL PROFILES</span></div>
+          <div><strong>06</strong><span>KEY PROPERTIES</span></div>
+          <div><strong>01</strong><span>LEARNING GUIDE</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative geometric crystal illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="crystal crystal-large"></div><div class="crystal crystal-small"></div>
+        <div class="crystal crystal-tiny"></div>
+        <div class="art-label label-top">MINERAL<br>STUDY / 001</div>
+        <div class="art-label label-bottom">OBSERVE · RECORD · IDENTIFY</div>
+      </div>
+    </section>
+
+    <section class="intro section-wrap">
+      <div><p class="eyebrow">01 / THE SCIENCE</p><h2>More than<br><em>just a colour.</em></h2></div>
+      <div class="intro-text">
+        <p>Minerals are naturally occurring substances with characteristic chemical compositions and ordered internal structures. Geologists identify them by combining several physical properties—not by colour alone.</p>
+        <p class="muted">This student database introduces six common mineral species and summarizes selected properties for educational comparison.</p>
+      </div>
+    </section>
+
+    <section class="database-section section-wrap" id="database">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / SPECIMEN ARCHIVE</p><h2>Mineral <em>database</em></h2></div>
+        <span class="section-count">01—06 / ARCHIVE</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name, formula or property..." aria-label="Search minerals"></label>
+        <div class="filter-group" role="group" aria-label="Filter minerals">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="silicate">Silicates</button>
+          <button class="filter-btn" data-filter="oxide">Oxides</button>
+          <button class="filter-btn" data-filter="other">Other</button>
+        </div>
+      </div>
+      <div class="mineral-grid" id="mineralGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No minerals match your search. Try another keyword.</p>
+    </section>
+
+    <section class="compare-section" id="compare">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / QUICK REFERENCE</p><h2>Compare the <em>properties.</em></h2></div>
+          <p class="heading-note">A side-by-side overview of selected diagnostic characteristics.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Mineral</th><th>Formula</th><th>Mohs hardness</th><th>Typical lustre</th><th>Streak</th><th>Cleavage</th></tr></thead>
+            <tbody id="comparisonBody"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Values are typical reference descriptions. Natural specimens may vary; confirm identification using multiple properties and reliable references.</p>
+      </div>
+    </section>
+
+    <section class="guide-section section-wrap" id="guide">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 / FIELD METHOD</p><h2>A simple <em>ID guide.</em></h2></div>
+        <p class="heading-note">A safe, beginner-friendly sequence for observing a specimen.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span>01</span><div><h3>Observe the surface</h3><p>Record visible colour, transparency, crystal shape and lustre under ordinary light.</p></div></article>
+        <article class="step"><span>02</span><div><h3>Check reference properties</h3><p>Compare published hardness, streak and cleavage descriptions. Do not infer identity from colour alone.</p></div></article>
+        <article class="step"><span>03</span><div><h3>Compare several clues</h3><p>Look for a combination of properties that agrees with a trusted mineral reference.</p></div></article>
+        <article class="step"><span>04</span><div><h3>Record uncertainty</h3><p>Write “possible match” when evidence is incomplete. Some minerals require laboratory tests for confirmation.</p></div></article>
+      </div>
+      <div class="safety-note"><span>✳</span><p><strong>Safety note:</strong> This guide is for visual study and reference. Do not scratch, break, taste, heat, or apply chemicals to unknown specimens. Ask a teacher or qualified adult before any practical mineral test.</p></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-wrap about-inner">
+        <div><p class="eyebrow">05 / PROJECT NOTES</p><h2>Learning to think<br>like a <em>geologist.</em></h2></div>
+        <div class="about-copy">
+          <p>This website is a student-created Career Prototype exploring the work of a mineralogist: observing, describing, comparing and organizing information about minerals.</p>
+          <div class="about-meta"><span>PROJECT</span><strong>Mineral Identification Database</strong></div>
+          <div class="about-meta"><span>VERSION</span><strong>Prototype 1.0 · Educational draft</strong></div>
+          <div class="about-meta"><span>TOOLS</span><strong>HTML · CSS · JavaScript</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="references section-wrap" id="references">
+      <p class="eyebrow">06 / REFERENCES & FURTHER READING</p>
+      <h2>Research <em>sources.</em></h2>
+      <ul>
+        <li><a href="https://msaweb.org/mineral-id-key/" target="_blank" rel="noopener">Mineralogical Society of America — Mineral ID Key ↗</a></li>
+        <li><a href="https://australian.museum/learn/minerals/properties/" target="_blank" rel="noopener">Australian Museum — Mineral Properties ↗</a></li>
+        <li><a href="https://geologyglasgow.org.uk/minerals-rocks-fossils/rock-forming-minerals/" target="_blank" rel="noopener">Geological Society of Glasgow — Rock-forming Minerals ↗</a></li>
+        <li><a href="https://www.uwosh.edu/faculty_staff/hiatt/Teaching/Environment/Mineral_Properties.html" target="_blank" rel="noopener">University of Wisconsin–Oshkosh — Mineral Properties ↗</a></li>
+      </ul>
+      <p class="source-note">The database is an introductory learning resource, not a professional identification service. Reference data should be checked against specialist sources before field or laboratory use.</p>
+    </section>
+  </main>
+
+  <footer><span>MINERALOGY / DIGITAL FIELD NOTES</span><span>CAREER PROTOTYPE · 2026</span></footer>
+
+  <dialog id="mineralDialog" class="mineral-dialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close details">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
